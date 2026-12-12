@@ -2,13 +2,15 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<!-- Oudy Fragrance Web | version 0.47 | file 0_47_oudy_fragrance_web.html
-     Built from 0_46_oudy_fragrance_web.html
+<!-- Oudy Fragrance Web | version 0.56 | file 0_56_oudy_fragrance_web.html
+     Built from 0_55_oudy_fragrance_web.html
+     0.56: review fixes | stray "<button" removed from every Add to Cart button | "No fragrances found" shows again on an empty search, in both languages | the exit popup no longer advertises the offer once the campaign has ended | products without a photo show the "Visual coming soon" placeholder instead of a grey "Image" box | empty Fragrance Notes sections are hidden | "Earthy" translated into Arabic | footer year follows the current year | add-on toast uses the Arabic name in Arabic | Body Splash separator label colour defined | the scent assistant returns focus to the button that opened it | the Body Splash divider no longer shows among search results | "An Oudy Original" under the main picture follows the language
+     0.55: share sheet reduced to Share and Download | the shared picture shows the photo, name and notes | a links panel (WhatsApp, Facebook, Instagram, X, Telegram, Email) appears where a picture cannot be shared
      0.47: offers ticker moved to the top of the page, under the search bar | ticker and category tabs scroll with the page instead of staying frozen
      0.46: top offers banner removed | ticker pause lasts 3 seconds | "Discounts chart" headline | free shipping as a green part of the 4th column | new offer popup wording
      0.45: rounder offer hook buttons (30px) | scrolling offers ticker under the category tabs | offers charts on the opening page -->
 <meta name="application-name" content="Oudy Fragrance Web">
-<meta name="version" content="0.47">
+<meta name="version" content="0.56">
 <title>Oudy Fragrances — Luxury Artisan Perfumes in Egypt</title>
 <meta name="description" content="Luxury artisan perfumes, perfume oils and body splashes, assembled in Egypt. Choose your scent and order easily via WhatsApp with delivery across Egypt.">
 <script>/* keeps shared or copied links short: removes advertising tails (utm_*, fbclid, igsh ...) from the address bar */
@@ -130,7 +132,7 @@ header{position:fixed;top:50px;left:0;right:0;z-index:900;height:64px;background
 .oil-splash-sep{display:none;grid-column:1/-1;align-items:center;gap:16px;padding:18px 28px;background:var(--white);border-top:1px solid var(--g100);border-bottom:1px solid var(--g100)}
 .oil-splash-sep.visible{display:flex}
 .osp-line{flex:1;height:1px;background:var(--g200)}
-.osp-label{font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--g400);white-space:nowrap}
+.osp-label{font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--g500t);white-space:nowrap}
 /* VIEW TOGGLE */
 .view-toggle-wrap{display:flex;align-items:center;gap:2px;border-left:1px solid var(--g100);padding:0 12px;margin-left:auto;flex-shrink:0}
 .view-toggle-btn{background:none;border:none;cursor:pointer;padding:8px 7px;color:var(--g500t);transition:color .15s;display:flex;align-items:center;justify-content:center}
@@ -420,15 +422,18 @@ footer{border-top:1px solid var(--g100);padding:48px 40px 32px;text-align:center
 .share-btn{width:40px;height:40px;flex:none;background:var(--white);border:1px solid var(--g200);color:var(--g800);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
 .share-btn:hover{border-color:var(--black);color:var(--black)}
 .share-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.share-btn:focus-visible,.share-acts button:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.share-btn:focus-visible,.share-acts button:focus-visible,.share-acts a:focus-visible,.share-x:focus-visible{outline:2px solid var(--black);outline-offset:2px}
 .share-ov{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
 .share-ov.open{display:flex}
-.share-box{background:var(--white);width:100%;max-width:400px;max-height:100%;overflow:auto;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.share-box{position:relative;background:var(--white);width:100%;max-width:400px;max-height:100%;overflow:auto;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .share-box img{display:block;max-width:100%;max-height:68vh;margin:0 auto 12px;border:1px solid var(--g100)}
 .share-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.share-acts button{flex:1;height:44px;font:600 11px var(--font);letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--g200);background:var(--white);color:var(--g800);cursor:pointer}
+.share-acts button,.share-acts a{flex:1;display:flex;align-items:center;justify-content:center;height:44px;font:600 11px var(--font);letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:1px solid var(--g200);background:var(--white);color:var(--g800);cursor:pointer}
 .share-acts .share-dl{background:var(--black);border-color:var(--black);color:var(--white)}
-.share-acts .share-dl,.share-acts .share-wide{grid-column:1/-1}
+.share-acts .share-wide{grid-column:1/-1}
+.share-acts a:hover{border-color:var(--black);color:var(--black)}
+.share-links{margin-bottom:8px}
+.share-x{position:absolute;top:4px;inset-inline-end:4px;width:40px;height:40px;border:0;background:none;color:var(--g800);font-size:26px;line-height:1;cursor:pointer}
 .card-page{position:fixed;inset:0;z-index:9400;background:#f4f5f7;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
 .card-page.open{display:block}
 .cp-wrap{position:relative;max-width:520px;margin:0 auto}
@@ -765,7 +770,7 @@ html:not(.oudy-ready) main>.hero-visual~*,html:not(.oudy-ready) footer{display:n
   <div class="footer-tagline">Luxury Artisan Fragrances</div>
   <div class="footer-origin">Assembled in Egypt &nbsp;&middot;&nbsp; Est. 2023</div>
   <div class="footer-divider"></div>
-  <p class="footer-copy">&copy; 2025 Oudy Fragrances. All rights reserved.</p>
+  <p class="footer-copy">&copy; 2026 Oudy Fragrances. All rights reserved.</p>
 </footer>
 
 <!-- CART -->
@@ -1278,6 +1283,11 @@ PRODUCTS.forEach(function(p){
   if(PO_KAABA_IDS.has(p.id)) p.image = PO_KAABA_IMG;
 });
 
+/* v0.56: a product with no real photo (no img: key above) shows the "Visual coming soon" placeholder, not a grey "Image" box */
+PRODUCTS.forEach(function(p){
+  if(!p.image || p.image.indexOf('img:')!==0) p.hasImage = false;
+});
+
 
 
 
@@ -1288,7 +1298,9 @@ PRODUCTS.forEach(function(p){
 
 function renderProducts(){
   const grid=document.getElementById('productsGrid');
+  const noRes=document.getElementById('searchNoResults'); /* v0.56: the "No fragrances found" message lives inside the grid, so it is kept */
   grid.innerHTML='';
+  if(noRes) grid.appendChild(noRes);
   // Find index of last oil product for separator placement
   let lastOilIdx=-1;
   PRODUCTS.forEach((p,i)=>{ if(p.category==='oil') lastOilIdx=i; });
@@ -1413,7 +1425,8 @@ function translateAccord(a,force){
     'Lavender':  'لافندر',
     'Marine':    'بحري',
     'Salty':     'مالح',
-    'Balsamic':  'بلسمي'
+    'Balsamic':  'بلسمي',
+    'Earthy':    'ترابي'
   };
   return map[a] || a;
 }
@@ -1421,7 +1434,7 @@ function translateAccord(a,force){
 function buildCardHTML(p,pi){
   const displayName = getProductName(p);
   let notesRows='';
-  if(p.notes.ingredients){
+  if(p.notes.ingredients&&p.notes.ingredients.length){
     notesRows=`<div class="note-row"><span class="note-label">${t('note_notes')}</span><span class="note-value">${p.notes.ingredients.join(', ')}</span></div>`;
   } else {
     if(p.notes.top&&p.notes.top.length) notesRows+=`<div class="note-row"><span class="note-label">${t('note_top')}</span><span class="note-value">${p.notes.top.join(', ')}</span></div>`;
@@ -1440,12 +1453,12 @@ function buildCardHTML(p,pi){
 
   const imgBlock=p.hasImage
     ?`<div class="card-image-wrap"><img ${imgAttr(p.image)} alt="${p.name}" loading="${pi<4?'eager':'lazy'}" decoding="async"><div class="cat-badge-wrap">${catBadge}</div>${p.pieces===0?`<div class="oos-stamp">${window.currentLang==='ar'?'نفذت الكمية':'Out of Stock'}</div>`:''}</div>`
-    :`<div class="card-placeholder"><div class="placeholder-icon">&#9741;</div><div class="placeholder-text">Visual coming soon</div><div class="cat-badge-wrap">${catBadge}</div></div>`;
+    :`<div class="card-placeholder"><div class="placeholder-icon">&#9741;</div><div class="placeholder-text">${t('visual_soon')}</div><div class="cat-badge-wrap">${catBadge}</div></div>`;
 
   const stockMsg=p.pieces<=5?`<span class="stock-num stock-low">${t('only_left')} ${p.pieces} ${t('left')}</span> &mdash; ${t('order_soon')}`:`<span class="stock-num">${p.pieces}</span> ${t('pieces_available')}`;
   const inspo=p.from==='Oudy'?'<em>'+t('an_oudy_original')+'</em>':inspTxt(p.inspiration);
 
-  return `<div class="card-top">${imgBlock}<div class="card-info"><h2 class="product-name">${displayName}</h2><p class="product-inspo">${inspo}</p><div class="accords">${p.accords.map(a=>`<span class="accord">${translateAccord(a)}</span>`).join('')}</div><div class="notes-section"><button class="notes-toggle" onclick="toggleNotes(this)"><span>${t('fragrance_notes')}</span><span class="chevron">&#8964;</span></button><div class="notes-body">${notesRows}</div></div></div></div><div class="card-bottom"><p class="section-label">${t('select_size')}</p><div class="size-grid" id="sizes-${p.id}" style="${p.pieces===0?'opacity:0.4;pointer-events:none':''}">${sizeBtns}</div><div class="add-row"><div class="qty-wrap"><button class="qty-btn" onclick="changeQty('${p.id}',-1)">&#8722;</button><span class="qty-val" id="qty-${p.id}">${cardState[p.id].qty}</span><button class="qty-btn" onclick="changeQty('${p.id}',1)">&#43;</button></div><button ${p.pieces===0?`<button class="add-btn" disabled style="opacity:0.4;cursor:not-allowed;background:#999">${window.currentLang==='ar'?'نفذت الكمية':'Out of Stock'}</button>`:`<button class="add-btn" onclick="addToCart('${p.id}')">${t('add_to_cart')}</button>`}<button class="share-btn" onclick="shareProduct('${p.id}')" aria-label="${shT('share')}" title="${shT('share')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><p class="stock-info">${stockMsg}</p></div>`;
+  return `<div class="card-top">${imgBlock}<div class="card-info"><h2 class="product-name">${displayName}</h2><p class="product-inspo">${inspo}</p><div class="accords">${p.accords.map(a=>`<span class="accord">${translateAccord(a)}</span>`).join('')}</div>${notesRows?`<div class="notes-section"><button class="notes-toggle" onclick="toggleNotes(this)"><span>${t('fragrance_notes')}</span><span class="chevron">&#8964;</span></button><div class="notes-body">${notesRows}</div></div>`:''}</div></div><div class="card-bottom"><p class="section-label">${t('select_size')}</p><div class="size-grid" id="sizes-${p.id}" style="${p.pieces===0?'opacity:0.4;pointer-events:none':''}">${sizeBtns}</div><div class="add-row"><div class="qty-wrap"><button class="qty-btn" onclick="changeQty('${p.id}',-1)">&#8722;</button><span class="qty-val" id="qty-${p.id}">${cardState[p.id].qty}</span><button class="qty-btn" onclick="changeQty('${p.id}',1)">&#43;</button></div>${p.pieces===0?`<button class="add-btn" disabled style="opacity:0.4;cursor:not-allowed;background:#999">${window.currentLang==='ar'?'نفذت الكمية':'Out of Stock'}</button>`:`<button class="add-btn" onclick="addToCart('${p.id}')">${t('add_to_cart')}</button>`}<button class="share-btn" onclick="shareProduct('${p.id}')" aria-label="${shT('share')}" title="${shT('share')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div><p class="stock-info">${stockMsg}</p></div>`;
 }
 
 function toggleNotes(btn){ btn.classList.toggle('open'); btn.nextElementSibling.classList.toggle('open'); }
@@ -1579,6 +1592,7 @@ function searchProducts(query){
     return;
   }
   document.getElementById('perfumesPanel').classList.remove('show');
+  var osep=document.getElementById('oilSplashSep'); if(osep) osep.classList.remove('visible'); /* v0.56: no Body Splash divider among search results */
   document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
   var rank={}; srchRun(raw).forEach(function(r,i){rank[r.id]=i;});
   var n=0;
@@ -1984,7 +1998,7 @@ function addUpsell(pid){
   const s=p.sizes[0];
   addItemToCart(p,s.size,s.price,1);
   renderCart(); updateAllCardHints(); bumpCartCount();
-  showToast(`${p.name} (${s.size}) ${t('toast_added')}`);
+  showToast(`${getProductName(p)} (${s.size}) ${t('toast_added')}`);
   updateCheckoutTotal();
 }
 
@@ -2141,7 +2155,7 @@ const I18N = {
     // Footer
     footer_tagline: 'Luxury Artisan Fragrances',
     footer_origin: 'Assembled in Egypt · Est. 2023',
-    footer_copy: '© 2025 Oudy Fragrances. All rights reserved.',
+    footer_copy: '© {y} Oudy Fragrances. All rights reserved.',
     // Search
     no_results_title: 'No fragrances found',
     no_results_sub: 'Try a different keyword — name, note, accord, or category',
@@ -2301,7 +2315,7 @@ const I18N = {
     w9: 'هذا المنتج مُجمَّع في مصر.',
     footer_tagline: 'عطور فاخرة حِرَفية',
     footer_origin: 'مُجمَّع في مصر · منذ 2023',
-    footer_copy: '© 2025 Oudy Fragrances. جميع الحقوق محفوظة.',
+    footer_copy: '© {y} Oudy Fragrances. جميع الحقوق محفوظة.',
     no_results_title: 'لم يتم العثور على عطور',
     no_results_sub: 'جرّب كلمة مختلفة — اسم، مكوّن، تصنيف، أو فئة',
     results_suffix_one: 'نتيجة في جميع الفئات',
@@ -2475,7 +2489,7 @@ function applyLanguage() {
   const fo = document.querySelector('.footer-origin');
   if(fo) fo.textContent = t('footer_origin');
   const fc = document.querySelector('.footer-copy');
-  if(fc) fc.textContent = t('footer_copy');
+  if(fc) fc.textContent = t('footer_copy').replace('{y}', new Date().getFullYear());
 
   /* Search results label */
   var q = (document.getElementById('searchInput')||{}).value || '';
@@ -2484,11 +2498,12 @@ function applyLanguage() {
 }
 
 /* ═══ SHARE CARD: picture, name + inspiration, accord chart, notes ═══ */
-function shT(k){var d={share:['Share','مشاركة'],prep:['Preparing your card…','جارٍ تجهيز البطاقة…'],dl:['Download card','تحميل البطاقة'],cp:['Copy link','نسخ الرابط'],cl:['Close','إغلاق'],ok:['Link copied','تم نسخ الرابط'],err:['Could not create the card. Please try again.','تعذر إنشاء البطاقة. حاول مرة أخرى.'],see:['Discover it here:','اكتشفه هنا:'],sl:['Share link','مشاركة الرابط'],sp:['Save picture','حفظ الصورة'],'from':['From','ابتداءً من'],egp:['EGP','ج.م'],cta:['View product','عرض المنتج'],lm:["Oudy fragrances — men's line",'عطور عودي — للرجال'],lw:["Oudy fragrances — women's line",'عطور عودي — للنساء'],lu:['Oudy fragrances — unisex line','عطور عودي — للجنسين'],lo:['Oudy perfume oils','زيوت عطرية من عودي'],ls:['Oudy body splash','بخاخ الجسم من عودي'],made:['Assembled in Egypt since 2023','مُجمَّع في مصر منذ 2023'],shd:['Shared','تمت المشاركة'],shc:['Link copied — paste it to share','تم نسخ الرابط — الصقه للمشاركة'],shf:['Sharing unavailable — link copied','المشاركة غير متاحة — تم نسخ الرابط'],dls:['Download started','بدأ التحميل'],hold:['Press and hold the picture to save it.','اضغط مطولاً على الصورة لحفظها.'],dlb:['Download picture','تحميل الصورة'],shp:['Share picture','مشاركة الصورة']};return d[k][window.currentLang==='ar'?1:0]}
+function shT(k){var d={share:['Share','مشاركة'],prep:['Preparing your card…','جارٍ تجهيز البطاقة…'],dl:['Download card','تحميل البطاقة'],cp:['Copy link','نسخ الرابط'],cl:['Close','إغلاق'],ok:['Link copied','تم نسخ الرابط'],err:['Could not create the card. Please try again.','تعذر إنشاء البطاقة. حاول مرة أخرى.'],see:['Discover it here:','اكتشفه هنا:'],sl:['Share link','مشاركة الرابط'],sp:['Save picture','حفظ الصورة'],'from':['From','ابتداءً من'],egp:['EGP','ج.م'],cta:['View product','عرض المنتج'],lm:["Oudy fragrances — men's line",'عطور عودي — للرجال'],lw:["Oudy fragrances — women's line",'عطور عودي — للنساء'],lu:['Oudy fragrances — unisex line','عطور عودي — للجنسين'],lo:['Oudy perfume oils','زيوت عطرية من عودي'],ls:['Oudy body splash','بخاخ الجسم من عودي'],made:['Assembled in Egypt since 2023','مُجمَّع في مصر منذ 2023'],shd:['Shared','تمت المشاركة'],shc:['Link copied — paste it to share','تم نسخ الرابط — الصقه للمشاركة'],shf:['Sharing unavailable — link copied','المشاركة غير متاحة — تم نسخ الرابط'],dls:['Download started','بدأ التحميل'],hold:['Press and hold the picture to save it.','اضغط مطولاً على الصورة لحفظها.'],dlb:['Download picture','تحميل الصورة'],shp:['Share picture','مشاركة الصورة'],dwn:['Download','تحميل'],wa:['WhatsApp','واتساب'],fb:['Facebook','فيسبوك'],ig:['Instagram','إنستجرام'],tw:['X','إكس'],tg:['Telegram','تليجرام'],em:['Email','بريد إلكتروني'],igh:['Link copied. Post the picture on Instagram and paste the link in your bio or story.','تم نسخ الرابط. انشر الصورة على إنستجرام والصق الرابط في البايو أو الستوري.']};return d[k][window.currentLang==='ar'?1:0]}
 
 function shLine(cat){return shT({men:'lm',women:'lw',unisex:'lu',oil:'lo',splash:'ls'}[cat]||'lu')}
 
-function drawShareCard(p){
+/* plain: the picture for Share and Download (photo, name, ingredients chart only); the live card page keeps the full card */
+function drawShareCard(p,plain){
   var ar=window.currentLang==='ar',W=1080,OM=56,X0=112,CW=856,CX=540,F=ar?'Cairo':'Inter',al=ar?'right':'left',ax=ar?X0+CW:X0,
       INK='#1f2933',MUT='#6b7785',LINE='#e2e5e9',CREAM='#f4f5f7',ORG='#1f7a8c',
       c=document.createElement('canvas'),x=c.getContext('2d'),img=new Image(),
@@ -2510,6 +2525,7 @@ function drawShareCard(p){
     var layers=L.filter(function(r){return r[1]&&r[1].length}).map(function(r){var rows=[[]],o=0;r[1].forEach(function(nn){var w=x.measureText(nn).width+52;if(o&&o+w>PW0){rows.push([]);o=0}rows[rows.length-1].push({t:nn,x:o,w:w});o+=w+12});return {l:r[0],rows:rows}}),
         nH=layers.reduce(function(a,l){return a+l.rows.length*66+12},0)-(layers.length?12:0),
         yS=112+PH+64,yN=yS+80,yI=yN+54,yC=yI+60,cH=n?(n-1)*52+22:0,yL=yC+cH+(n?44:0),yP=yL+nH+72,yB=yP+28,H=yB+108+56+OM;
+    if(plain){yL=yN+100;H=yL+nH+108+OM}
     c.height=H;
     /* card frame, as in the mockup */
     x.fillStyle=CREAM;x.fillRect(0,0,W,H);
@@ -2521,13 +2537,13 @@ function drawShareCard(p){
     else T('OUDY',CX,112+PH/2+14,'700 56px Inter','#cfd5dc','center','20px');
     x.restore();
     /* 2. line, name, inspiration / Oudy Original */
-    T(shLine(p.category),CX,yS,'500 32px '+F,MUT,'center');
+    if(!plain)T(shLine(p.category),CX,yS,'500 32px '+F,MUT,'center');
     var nm=getProductName(p),fs=72;x.font='700 '+fs+'px '+F;while(fs>38&&x.measureText(nm).width>CW){fs-=2;x.font='700 '+fs+'px '+F}
     T(nm,CX,yN,'700 '+fs+'px '+F,INK,'center');
-    if(p.from==='Oudy'){var o2=t('an_oudy_original'),of='600 26px '+F;x.font=of;var ow=x.measureText(o2).width+72;x.strokeStyle=ORG;x.lineWidth=2.5;rp(CX-ow/2,yI-36,ow,52,26);x.stroke();T(o2,CX,yI,of,ORG,'center')}
+    if(plain){}else if(p.from==='Oudy'){var o2=t('an_oudy_original'),of='600 26px '+F;x.font=of;var ow=x.measureText(o2).width+72;x.strokeStyle=ORG;x.lineWidth=2.5;rp(CX-ow/2,yI-36,ow,52,26);x.stroke();T(o2,CX,yI,of,ORG,'center')}
     else{var is=30,it=p.inspiration||'';x.font='400 '+is+'px '+F;while(is>22&&x.measureText(it).width>CW){is-=2;x.font='400 '+is+'px '+F}T(fit(it,CW),CX,yI,'400 '+is+'px '+F,'#8b96a3','center')}
     /* 3. accord chart (sweet, fresh, woody…): bar length follows the accord order on the site */
-    ac.forEach(function(a,i){var yy=yC+i*52,w=BW*Math.max(.3,1-i*.15),b2=ar?bx+BW-w:bx;
+    if(!plain)ac.forEach(function(a,i){var yy=yC+i*52,w=BW*Math.max(.3,1-i*.15),b2=ar?bx+BW-w:bx;
       T(translateAccord(a),ax,yy+21,'500 29px '+F,'#3b4651');
       x.fillStyle='#e8ebef';rr(bx,yy,BW,22,11);
       x.fillStyle=AC[a]||'#999';rr(b2,yy,w,22,11);
@@ -2540,7 +2556,7 @@ function drawShareCard(p){
         T(pl.t,px+pl.w/2,py+36,'500 26px '+F,'#52606d','center')})});
       ty+=l.rows.length*66+12});
     /* 5. price + call-to-action button (no link printed on the card) */
-    var multi=p.sizes&&p.sizes.length>1,pr=p.sizes&&p.sizes.length?p.sizes.map(function(q){return q.price}):[p.price],mn=Math.min.apply(null,pr),
+    if(!plain){var multi=p.sizes&&p.sizes.length>1,pr=p.sizes&&p.sizes.length?p.sizes.map(function(q){return q.price}):[p.price],mn=Math.min.apply(null,pr),
         sz=(multi?p.sizes[0].size+' – '+p.sizes[p.sizes.length-1].size:(p.size||'')).replace(/(\d)\s*ML/gi,'$1 ml'),R=[];
     if(multi)R.push([shT('from'),'500 28px '+F,MUT]);
     if(isFinite(mn))R.push([shT('egp')+' '+mn.toLocaleString('en-US'),'700 58px '+F,INK]);
@@ -2549,42 +2565,32 @@ function drawShareCard(p){
     if(ar)ord.reverse();
     ord.forEach(function(i){T(R[i][0],sx,yP,R[i][1],R[i][2],'left');sx+=ws[i]+16});
     x.fillStyle=ORG;rr(165,yB,750,108,34);var ad=location.protocol.indexOf('http')===0?(location.host+location.pathname).replace(/\/(index\.html)?$/,''):'Oudy Fragrances',fz=38;x.font='700 '+fz+'px '+F;while(fz>22&&x.measureText(ad).width>690){fz-=2;x.font='700 '+fz+'px '+F}T(ad,CX,yB+68,'700 '+fz+'px '+F,'#fff','center');
-    c.btn=[165,yB,750,108];return c});
+    c.btn=[165,yB,750,108]}
+    return c});
 }
 
 function shareDir(){return location.protocol+'//'+location.host+location.pathname.replace(/[^\/]*$/,'')}
 
-/* Share = one link. If the product's preview page is uploaded it becomes a rich, tappable preview (picture, name, inspiration, notes);
-   if not, it is a plain link to the product with the details written in the message. Either way the link is inside the message text. */
+/* Share sheet: two options only. Share sends the picture (photo, name and ingredients chart) with the product link through the apps on the phone (Facebook, Instagram, WhatsApp and others). Where the device cannot send pictures, the same link is offered directly. Download saves the same picture. */
 function shareProduct(pid){
   var p=PRODUCTS.find(function(q){return q.id===pid});if(!p)return;
-  var d=shareDir(),page=d+'p-'+p.id+'.html',url=d+'#'+p.id,rich=false,nm=getProductName(p),n=p.notes||{},
+  var d=shareDir(),page=d+'p-'+p.id+'.html',url=d+'#'+p.id,rich=false,nm=getProductName(p),
       o=document.getElementById('shareOv'),cardB=null,cardP=null,pv=null;
-  function msg(){var l=[nm+' | Oudy Fragrances',p.from==='Oudy'?t('an_oudy_original'):p.inspiration];
-    if(!rich){l.push((p.accords||[]).join(' · '));[['note_top',n.top],['note_heart',n.mid],['note_base',n.base],['note_notes',n.ingredients]].forEach(function(r){if(r[1]&&r[1].length)l.push(t(r[0])+': '+r[1].join(', '))})}
-    l.push('',rich?page:url);return l.filter(function(x){return x!=null}).join('\n')}
+  function link(){return rich?page:url}
+  function title(){return nm+' | Oudy Fragrances'}
+  function msg(){return title()+'\n'+shT('see')+' '+link()}
   if(!o){o=document.createElement('div');o.id='shareOv';o.className='share-ov';document.body.appendChild(o)}
-  o.innerHTML='<div class="share-box"><img alt=""><div class="share-acts"><button class="share-dl">'+shT('sl')+'</button><button>'+shT('sp')+'</button><button>'+shT('cp')+'</button><button class="share-wide">'+shT('cl')+'</button></div></div>';
-  var im=o.querySelector('img'),b=o.querySelectorAll('button');
-  im.onerror=function(){im.style.display='none'};im.src=d+'p-'+p.id+'.jpg';
-  /* checked now, while the sheet opens, so the share itself stays inside the tap */
+  o.innerHTML='<div class="share-box"><button class="share-x" aria-label="'+shT('cl')+'">×</button><img alt="" style="display:none"><div class="share-acts"><button class="share-dl">'+shT('share')+'</button><button>'+shT('dwn')+'</button></div></div>';
+  var im=o.querySelector('img'),b=o.querySelectorAll('.share-acts button');
+  /* checked now, while the sheet opens, so the right link is known before the visitor taps */
   fetch(page,{method:'HEAD',cache:'no-store'}).then(function(r){rich=r.ok}).catch(function(){});
   function close(){o.classList.remove('open');if(pv){URL.revokeObjectURL(pv);pv=null}}
-  /* Copy link: unchanged behaviour. The optional key only changes the confirmation text when it is used as a fallback. */
-  function copy(k){var u=rich?page:url;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){showToast(shT(k||'ok'))},function(){prompt(u)})}
-  /* Share link: native share sheet; any failure other than the customer cancelling falls back to copying the link, with a visible message */
-  function shareLink(){
-    var data={title:nm+' | Oudy',text:msg()};
-    try{
-      if(navigator.share&&(!navigator.canShare||navigator.canShare(data)))
-        navigator.share(data).then(function(){showToast(shT('shd'))},function(e){if(!e||e.name!=='AbortError')copy('shf')});
-      else copy('shc');
-    }catch(e){copy('shf')}
-  }
-  /* Save picture: the card is drawn in the background as soon as the sheet opens, so the tap itself only has to start the download */
-  function prep(){if(!cardP)cardP=drawShareCard(p).then(function(cv){return new Promise(function(r,j){cv.toBlob(function(x){x?r(x):j(new Error('blob'))},'image/jpeg',.93)})}).then(function(x){cardB=x;return x},function(e){cardP=null;throw e});return cardP}
-  setTimeout(function(){if(o.classList.contains('open'))prep().catch(function(){})},300);
-  function fname(){return 'oudy-'+p.id+'.jpg'}
+  /* Copy link: used by the Instagram button only */
+  function copy(k){var u=link();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){showToast(shT(k||'ok'))},function(){prompt(u)})}
+  /* The picture is drawn as a PNG, so it is not compressed */
+  function prep(){if(!cardP)cardP=drawShareCard(p,true).then(function(cv){return new Promise(function(r,j){cv.toBlob(function(x){x?r(x):j(new Error('blob'))},'image/png')})}).then(function(x){cardB=x;return x},function(e){cardP=null;throw e});return cardP}
+  function showPic(bl){if(pv)URL.revokeObjectURL(pv);pv=URL.createObjectURL(bl);im.alt=nm;im.src=pv;im.style.display='block'}
+  function fname(){return 'oudy-'+p.id+'.png'}
   function inApp(){var u=navigator.userAgent||'';return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|Twitter|WhatsApp|; wv\)/i.test(u)||(/iP(hone|ad|od)/.test(u)&&!/Safari\//.test(u))}
   function download(bl){
     var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fname();a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();
@@ -2593,7 +2599,7 @@ function shareProduct(pid){
   /* Where a file download cannot be started (in-app browsers, or the tap's permission has expired) the finished picture is shown, to download with a fresh tap or press-and-hold */
   function preview(bl){
     if(pv)URL.revokeObjectURL(pv);pv=URL.createObjectURL(bl);
-    var box=o.querySelector('.share-box'),app=inApp(),f=new File([bl],fname(),{type:'image/jpeg'}),can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+    var box=o.querySelector('.share-box'),app=inApp(),f=new File([bl],fname(),{type:'image/png'}),can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
     box.innerHTML='<img alt=""><p style="margin:0 0 12px;font-size:12px;text-align:center">'+shT('hold')+'</p><div class="share-acts">'+(app?'':'<button class="share-dl">'+shT('dlb')+'</button>')+(can?'<button>'+shT('shp')+'</button>':'')+'<button class="share-wide">'+shT('cl')+'</button></div>';
     box.querySelector('img').src=pv;box.querySelector('img').alt=nm;
     var bs=box.querySelectorAll('button'),i=0;
@@ -2602,14 +2608,45 @@ function shareProduct(pid){
     bs[i].onclick=close;bs[0].focus();
   }
   function deliver(bl){if(inApp()||!('download' in document.createElement('a')))preview(bl);else download(bl)}
-  function savePic(){
-    if(cardB){deliver(cardB);return}
+  /* A ready picture is used at once, so the browser still counts the tap as the visitor's own action */
+  function withPic(fn){
+    if(cardB)return fn(cardB);
     showToast(shT('prep'));
-    prep().then(function(bl){if(!navigator.userActivation||navigator.userActivation.isActive)deliver(bl);else preview(bl)},function(){showToast(shT('err'))});
+    prep().then(function(bl){if(!navigator.userActivation||navigator.userActivation.isActive)fn(bl);else preview(bl)},function(){showToast(shT('err'))});
   }
-  b[0].onclick=shareLink;b[1].onclick=savePic;b[2].onclick=function(){copy()};b[3].onclick=close;
+  /* Share: the phone's own share sheet with the picture and the link. Where that is not available, the links are listed */
+  function shareOut(){
+    withPic(function(bl){
+      try{
+        var f=new File([bl],fname(),{type:'image/png'}),data={title:title(),text:msg(),files:[f]};
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))
+          navigator.share(data).then(function(){showToast(shT('shd'))},function(e){if(!e||e.name!=='AbortError')panel()});
+        else panel();
+      }catch(e){panel()}
+    });
+  }
+  /* Links for devices that cannot send a picture. Instagram accepts no links from websites, so its button saves the picture and copies the link */
+  function panel(){
+    var box=o.querySelector('.share-box');if(box.querySelector('.share-links'))return;
+    var u=encodeURIComponent(link()),tt=encodeURIComponent(title()),m=encodeURIComponent(msg()),L=document.createElement('div');
+    L.className='share-acts share-links';
+    L.innerHTML='<a href="https://wa.me/?text='+m+'" target="_blank" rel="noopener">'+shT('wa')+'</a>'+
+      '<a href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener">'+shT('fb')+'</a>'+
+      '<button>'+shT('ig')+'</button>'+
+      '<a href="https://twitter.com/intent/tweet?text='+tt+'&amp;url='+u+'" target="_blank" rel="noopener">'+shT('tw')+'</a>'+
+      '<a href="https://t.me/share/url?url='+u+'&amp;text='+tt+'" target="_blank" rel="noopener">'+shT('tg')+'</a>'+
+      '<a href="mailto:?subject='+tt+'&amp;body='+m+'">'+shT('em')+'</a>';
+    L.querySelector('button').onclick=instagram;
+    box.insertBefore(L,box.querySelector('.share-acts'));
+  }
+  function savePic(){withPic(deliver)}
+  function instagram(){withPic(function(bl){deliver(bl);copy('igh')})}
+  b[0].onclick=shareOut;b[1].onclick=savePic;
+  o.querySelector('.share-x').onclick=close;
   o.onclick=function(e){if(e.target===o)close()};o.onkeydown=function(e){if(e.key==='Escape')close()};
   o.classList.add('open');b[0].focus();
+  /* the picture is drawn in the background as soon as the sheet opens, so the first tap needs no wait */
+  setTimeout(function(){if(o.classList.contains('open'))prep().then(showPic).catch(function(){})},300);
 }
 
 /* A shared link (…/#product-id) opens the page at that product */
@@ -2697,12 +2734,14 @@ function srchRun(raw){
 function applyLangExtras(){
   var ar=window.currentLang==='ar', $=function(s){return document.querySelector(s);}, tx=function(s,v){var e=$(s); if(e) e.textContent=v;};
   document.title=t('page_title'); var md=$('meta[name=description]'); if(md) md.setAttribute('content',t('meta_desc'));
+  tx('.hero-visual-line',t('an_oudy_original'));
   var ht=$('.hero-title'); if(ht) ht.innerHTML=ar?'<strong>مجموعة</strong> عودي':'Oudy <strong>Collection</strong>';
   var hs=$('#hdrScent'); if(hs) hs.setAttribute('aria-label',t('scent_short')); tx('#heroShop',t('hero_shop')); tx('#heroScent',t('scent_btn')); tx('#hdrScentT',t('scent_short')); tx('.skip-link',t('skip'));
   [['lb_name','label_name'],['lb_phone','label_phone'],['lb_type','label_addr_type'],['lb_gov','label_gov'],['lb_country','label_country'],['lb_area','label_area'],['lb_street','label_street'],['lb_building','label_building'],['lb_floor','label_floor'],['lb_apt','label_apt']].forEach(function(p){ tx('#'+p[0],t(p[1]).replace(/\s*\*$/,'')+(/_(name|phone|gov|country|area|street|building)$/.test(p[1])?' *':'')); });
   [['co_name','ph_name'],['co_phone','ph_phone'],['co_area','ph_area'],['co_street','ph_street'],['co_building','ph_building'],['co_floor','ph_floor'],['co_apt','ph_apt'],['co_promo','ph_promo']].forEach(function(p){ var e=document.getElementById(p[0]); if(e) e.placeholder=t(p[1]); });
   var secs=document.querySelectorAll('.co-section-divider'); if(secs[0]) secs[0].textContent=t('section_personal'); if(secs[1]) secs[1].textContent=t('section_delivery');
   var rh=document.getElementById('radio-home'), rw=document.getElementById('radio-work'); if(rh) rh.lastChild.textContent=t('addr_home'); if(rw) rw.lastChild.textContent=t('addr_work');
+  tx('#noResultsTitle',t('no_results_title')); tx('#noResultsSub',t('no_results_sub'));
   tx('.promo-label',t('promo_label')); tx('#promoSavingsLabel',t('promo_savings_label')); tx('.promo-apply-btn',t('promo_apply')); tx('.co-submit-btn',t('submit_btn'));
   document.querySelectorAll('[onclick="openCheckout()"]').forEach(function(b){ b.textContent=t('proceed_checkout'); });
   document.querySelectorAll('.cart-close,.checkout-modal-close').forEach(function(b){ b.setAttribute('aria-label',t('close')); });
@@ -2736,6 +2775,8 @@ function injectProductLD(){ try{ var items=PRODUCTS.map(function(p,i){ var pr=p.
 /* New and changed interface strings */
 Object.assign(I18N.en,{page_title:'Oudy Fragrances — Luxury Artisan Perfumes in Egypt',meta_desc:'Luxury artisan perfumes, perfume oils and body splashes, assembled in Egypt. Choose your scent and order easily via WhatsApp with delivery across Egypt.',hero_shop:'Shop the collection',scent_btn:'✦ Find my scent',scent_short:'Find my scent',skip:'Skip to content',close:'Close',splash_label:'Body Splash',promo_unavailable:'Promo codes are not available at the moment.',gov_select:'Select governorate',gov_other:'Outside Egypt',ship_note_other:'Delivery outside Egypt: shipping will be confirmed on WhatsApp.',err_name:'Please enter your full name.',err_phone:'Enter a valid Egyptian mobile number, e.g. 01012345678.',err_phone_int:'Enter a valid phone number with the country code.',err_gov:'Please select your governorate.',err_area:'Please enter your area.',err_street:'Please enter the street.',err_building:'Please enter the building number.',err_country:'Please enter the country.',ok_title:'Almost done — send your order on WhatsApp',ok_text:'WhatsApp should have opened with your order ready. Please press Send there to complete it.',ok_sum:'Order total: {t}',ok_sum_tbc:'Order total (excluding shipping): {t}',ok_wa:'Open WhatsApp again',ok_back:'Continue shopping',ok_cart:'Your selection stays saved in the cart until you remove it.',exit_title:'Your cart is saved',exit_items:'{n} item(s) are waiting in your cart.',exit_go:'Complete My Order',exit_keep:'Keep Browsing',back_remind:'Welcome back — your cart is saved ({n} items).'});
 Object.assign(I18N.ar,{page_title:'عودي للعطور — عطور فاخرة حرفية في مصر',meta_desc:'عطور فاخرة حِرَفية وزيوت عطرية وبخاخات للجسم، مُجمَّعة في مصر. اختر عطرك واطلب بسهولة عبر واتساب مع التوصيل داخل مصر.',hero_shop:'تسوّق المجموعة',scent_btn:'✦ اختر عطرك',scent_short:'اختر عطرك',skip:'تخطَّ إلى المحتوى',close:'إغلاق',splash_label:'سبلاش الجسم',promo_unavailable:'أكواد الخصم غير متاحة حالياً.',gov_select:'اختر المحافظة',gov_other:'خارج مصر',ship_note_other:'التوصيل خارج مصر: سيتم تأكيد الشحن عبر واتساب.',err_name:'يرجى إدخال اسمك الكامل.',err_phone:'أدخل رقم موبايل مصري صحيح مثل 01012345678.',err_phone_int:'أدخل رقم هاتف صحيحاً مع رمز الدولة.',err_gov:'يرجى اختيار المحافظة.',err_area:'يرجى إدخال المنطقة.',err_street:'يرجى إدخال اسم الشارع.',err_building:'يرجى إدخال رقم المبنى.',err_country:'يرجى إدخال الدولة.',ok_title:'تقريباً انتهينا — أرسل طلبك عبر واتساب',ok_text:'يجب أن يكون واتساب قد فُتح وبه طلبك جاهزاً. اضغط «إرسال» هناك لإتمام الطلب.',ok_sum:'إجمالي الطلب: {t}',ok_sum_tbc:'إجمالي الطلب (بدون الشحن): {t}',ok_wa:'فتح واتساب مرة أخرى',ok_back:'متابعة التسوق',ok_cart:'تبقى اختياراتك محفوظة في السلة حتى تحذفها.',exit_title:'سلتك محفوظة',exit_items:'{n} قطعة في انتظارك داخل السلة.',exit_go:'إتمام الطلب',exit_keep:'متابعة التصفح',back_remind:'أهلاً بعودتك — سلتك محفوظة ({n} قطعة).'});
+Object.assign(I18N.en,{visual_soon:'Visual coming soon'});
+Object.assign(I18N.ar,{visual_soon:'الصورة قريباً'});
 setTimeout(function(){document.documentElement.classList.add('oudy-ready');},6000);
 oudyInit();
 </script>
@@ -2762,7 +2803,7 @@ oudyInit();
     if(!n()||busy()||!once())return;
     document.getElementById('exitTitle').textContent=t('exit_title');
     var b=document.getElementById('exitBody'),a=document.createElement('span'),o=document.createElement('span');
-    b.textContent='';a.textContent=t('exit_items').replace('{n}',n());o.className='exit-offer';o.textContent=t('exit_offer');b.appendChild(a);b.appendChild(o);
+    b.textContent='';a.textContent=t('exit_items').replace('{n}',n());o.className='exit-offer';o.textContent=t('exit_offer');b.appendChild(a);if(campaignActive())b.appendChild(o);
     go.textContent=t('exit_go');keep.textContent=t('exit_keep');ov.classList.add('open');
   }
   function hide(){ov.classList.remove('open')}
@@ -2791,7 +2832,7 @@ README
 • Best sellers: CFG.best / CFG.bestOil / CFG.bestSplash (product ids, in your order). They are never labelled. Gender: men = men + unisex, women = women + unisex, unisex = unisex only.
   Ranking (v0_42): a perfume is suggested only if it honours the answers (a chosen style must fit and at least one chosen ingredient must be inside). Perfumes that contain more of the chosen ingredients come first.
   The first suggestion and every second one is a best seller, but only among perfumes that match equally well; a best seller that does not match is never suggested. Each card lists the chosen ingredients it contains and any it lacks.
-• Cart: "Add to cart" uses the site's own selectSize() + addToCart(); the bar in the Suggestions screen mirrors the real cart and removes items with the site's removeFromCart(). The cart is not saved across page reloads (site behaviour).
+• Cart: "Add to cart" uses the site's own selectSize() + addToCart(); the bar in the Suggestions screen mirrors the real cart and removes items with the site's removeFromCart(). The cart is saved on this device by the site (localStorage), so it survives a reload.
 • Deep link: add ?bot=1 to the site address to open the assistant automatically. Privacy: answers live in memory for the open tab only; no API key is used.
 • Language: follows the site's EN/AR toggle (window.currentLang). Texts are in the TX object. -->
 <style id="ob-css">
@@ -2973,7 +3014,7 @@ var $=function(i){return document.getElementById(i)};
 var T=function(){return TX[window.currentLang==='ar'?'ar':'en']};
 var isAr=function(){return window.currentLang==='ar'};
 var btn=$('ob-launch'),panel=$('ob-panel');
-var P,S,R,shown,lastP,prevP,chosen,pendingMsg='',started=false,lockUntil=0,GC={},RAW2G={},GL={};
+var P,S,R,shown,lastP,prevP,chosen,obOpener=null,pendingMsg='',started=false,lockUntil=0,GC={},RAW2G={},GL={};
 GR.forEach(function(hd){hd.g.forEach(function(g){GL[g[0]]={en:g[1],ar:g[2]};g[3].split('|').forEach(function(m){var k=norm(m);(RAW2G[k]=RAW2G[k]||[]).push(g[0])})})});
 
 /* ---------- helpers ---------- */
@@ -3235,8 +3276,8 @@ function render(){var scr=$('ob-screen'),foot=$('ob-foot');scr.innerHTML='';foot
   chrome();var hh=$('ob-h');if(hh&&panel.classList.contains('open'))hh.focus({preventScroll:true})}
 
 /* ---------- open / close / language / events ---------- */
-function open(){panel.classList.add('open');btn.setAttribute('aria-expanded','true');if(!started){started=true;reset();go('welcome')}else{var hh=$('ob-h');if(hh)hh.focus({preventScroll:true})}}
-function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}
+function open(){obOpener=document.activeElement;panel.classList.add('open');btn.setAttribute('aria-expanded','true');if(!started){started=true;reset();go('welcome')}else{var hh=$('ob-h');if(hh)hh.focus({preventScroll:true})}}
+function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');var f=(obOpener&&obOpener!==document.body&&obOpener.offsetParent!==null)?obOpener:btn;try{f.focus({preventScroll:true})}catch(e){}}
 function ui(){var t=T();$('ob-lt').textContent=t.launch;$('ob-title').textContent=t.name;$('ob-back').setAttribute('aria-label',t.back);$('ob-rs').textContent=t.restart;$('ob-x').setAttribute('aria-label',t.close);if(started)render();else renderCartPill()}
 btn.onclick=function(){panel.classList.contains('open')?close():open()};
 $('ob-x').onclick=close;$('ob-back').onclick=back;$('ob-rs').onclick=restart;$('ob-cartp').onclick=openCart;
