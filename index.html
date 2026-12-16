@@ -2,8 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<!-- Oudy Fragrance Web | version 0.57 | file 0_57_oudy_fragrance_web.html
-     Built from 0_56_oudy_fragrance_web.html
+<!-- Oudy Fragrance Web | version 0.58 | file 0_58_oudy_fragrance_web.html
+     Built from 0_57_oudy_fragrance_web.html
+     0.58: the size buttons show the name and the price only, without millilitres | the volume is written in the line under the buttons and, shortened to name and volume, in the compact grid | the cart, the order summary and the WhatsApp message still show the name together with the volume
      0.57: sizes renamed Mini / Mid / Large with the volume always shown (Arabic: صغير جداً / صغير / كبير) | one short line under the size buttons describes the selected size | the former middle bottle size removed everywhere (products, discounts, charts, ticker) | Mid (10 ML) now costs 25% and Mini (5 ML) 15% of the Large (50 ML) price | body splash is Large only, perfume oil is Mid and Large | WhatsApp orders show the size name and the volume | a saved cart that holds a size which no longer exists drops it and says so
      0.56: review fixes | stray "<button" removed from every Add to Cart button | "No fragrances found" shows again on an empty search, in both languages | the exit popup no longer advertises the offer once the campaign has ended | products without a photo show the "Visual coming soon" placeholder instead of a grey "Image" box | empty Fragrance Notes sections are hidden | "Earthy" translated into Arabic | footer year follows the current year | add-on toast uses the Arabic name in Arabic | Body Splash separator label colour defined | the scent assistant returns focus to the button that opened it | the Body Splash divider no longer shows among search results | "An Oudy Original" under the main picture follows the language
      0.55: share sheet reduced to Share and Download | the shared picture shows the photo, name and notes | a links panel (WhatsApp, Facebook, Instagram, X, Telegram, Email) appears where a picture cannot be shared
@@ -11,7 +12,7 @@
      0.46: top offers banner removed | ticker pause lasts 3 seconds | "Discounts chart" headline | free shipping as a green part of the 4th column | new offer popup wording
      0.45: rounder offer hook buttons (30px) | scrolling offers ticker under the category tabs | offers charts on the opening page -->
 <meta name="application-name" content="Oudy Fragrance Web">
-<meta name="version" content="0.57">
+<meta name="version" content="0.58">
 <title>Oudy Fragrances — Luxury Artisan Perfumes in Egypt</title>
 <meta name="description" content="Luxury artisan perfumes, perfume oils and body splashes, assembled in Egypt. Choose your scent and order easily via WhatsApp with delivery across Egypt.">
 <script>/* keeps shared or copied links short: removes advertising tails (utm_*, fbclid, igsh ...) from the address bar */
@@ -129,7 +130,8 @@ header{position:fixed;top:50px;left:0;right:0;z-index:900;height:64px;background
 .grid-4col .size-opt{min-width:46px;padding:7px 3px}
 .grid-4col .size-name{font-size:12px}
 .grid-4col .size-price{font-size:12px}
-.grid-4col .size-note{display:none}
+.grid-4col .size-note{margin:-2px 0 10px;padding:5px 8px;font-size:11px;line-height:1.4}
+.grid-4col .size-note .sn-desc{display:none}
 /* OIL-SPLASH SEPARATOR */
 .oil-splash-sep{display:none;grid-column:1/-1;align-items:center;gap:16px;padding:18px 28px;background:var(--white);border-top:1px solid var(--g100);border-bottom:1px solid var(--g100)}
 .oil-splash-sep.visible{display:flex}
@@ -194,8 +196,9 @@ header{position:fixed;top:50px;left:0;right:0;z-index:900;height:64px;background
 .size-price{font-size:14px;font-weight:700;color:var(--black);white-space:nowrap}
 .size-orig{font-size:12px;color:var(--g500t);text-decoration:line-through;white-space:nowrap}
 .size-disc-badge{position:absolute;top:-8px;right:-4px;background:var(--black);color:var(--white);font-size:11px;font-weight:700;padding:2px 5px;white-space:nowrap}
-.size-vol{font-size:11px;font-weight:500;color:var(--g500t);white-space:nowrap}
-/* v0.57: one short line under the size buttons; every size's line sits in the same spot, only the selected one shows */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* v0.57: one short line under the size buttons; every size's line sits in the same spot, only the selected one shows.
+   v0.58: the buttons carry no volume, so this line is where it is written; the compact grid keeps only name and volume */
 .size-note{display:grid;margin:-4px 0 14px;padding:8px 12px;background:var(--g50);border-inline-start:3px solid var(--black);font-size:12px;line-height:1.6;color:var(--g900)}
 .size-note .sn{grid-area:1/1;visibility:hidden}
 .size-note .sn.on{visibility:visible}
@@ -1144,8 +1147,9 @@ PRODUCTS.forEach(p=>{
 /* ============================================
    SIZE NAMES AND DETAILS  (v0.57)
    A size's key ('5ML', '10ML', '50ML', '~3ML', '~6ML', '150ML') is its identity everywhere: cart, discounts, saved cart.
-   This table only decides how a size is NAMED and DESCRIBED on screen. A size always shows its name together with
-   its volume, for example "Large · 50 ML".
+   This table only decides how a size is NAMED and DESCRIBED on screen. A size button shows its name and its price.
+   The volume is written in the line under the buttons and in the cart, the order summary and the WhatsApp message,
+   always together with the name, for example "Large · 50 ML".
    The one-line descriptions are working text: replace them with the wording you prefer (English and Arabic).
    To add a size later: list it in a product's sizes, add one line for it here, give it a price (or a percentage in
    SIZE_PCT_OF_LARGE) and, if it should carry a flat discount, a percentage in FLAT_PCT.
@@ -1455,8 +1459,10 @@ function cardPct(p,s){
   return discountPct(p,s.size,0);
 }
 function sizeBtnInner(p,s){
-  const pct=cardPct(p,s), nm=sizeName(p,s.size);
-  const head=(nm?`<span class="size-name">${nm}</span>`:'')+`<span class="size-vol"><bdi dir="ltr">${sizeVolume(s.size)}</bdi></span>`;
+  const pct=cardPct(p,s), nm=sizeName(p,s.size), vol=`<bdi dir="ltr">${sizeVolume(s.size)}</bdi>`;
+  // v0.58: a button shows the name and the price. The volume is written in the line under the buttons (sizeNoteHTML) and is
+  // kept here only as text for screen readers. A size that has no name yet falls back to showing its volume.
+  const head=nm?`<span class="size-name">${nm}</span><span class="sr-only">${vol}</span>`:`<span class="size-name">${vol}</span>`;
   if(!pct) return `${head}<span class="size-price">${fmtEGP(s.price)}</span>`;
   return `<span class="size-disc-badge">${t('pct_off').replace('{n}',pct)}</span>${head}<span class="size-orig">${fmtEGP(s.price)}</span><span class="size-price">${fmtEGP(unitAfter(s.price,pct))}</span>`;
 }
@@ -1468,7 +1474,7 @@ function sizeNoteHTML(p){
   const ar=window.currentLang==='ar', sel=cardState[p.id].selectedSize;
   const items=p.sizes.map(s=>{
     const i=sizeInfo(p,s.size); if(!i) return '';
-    return `<span class="sn${s.size===sel?' on':''}" data-size="${s.size}"><b>${sizeName(p,s.size)} · <bdi dir="ltr">${sizeVolume(s.size)}</bdi></b> — ${ar?i.ar:i.en}</span>`;
+    return `<span class="sn${s.size===sel?' on':''}" data-size="${s.size}"><b>${sizeName(p,s.size)} · <bdi dir="ltr">${sizeVolume(s.size)}</bdi></b><span class="sn-desc"> — ${ar?i.ar:i.en}</span></span>`;
   }).join('');
   return items?`<p class="size-note" id="note-${p.id}">${items}</p>`:'';
 }
